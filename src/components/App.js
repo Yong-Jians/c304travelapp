@@ -16,8 +16,8 @@ function Form({addItems}) {
   function handleSubmit(e) {
     e.preventDefault()
 
-    if (description == "") {return alert("description cannot be blank")}
-    if (ItemArray.find(item => item["description"] == description)) { return alert("Existing item found")}
+    if (description === "") {return alert("description cannot be blank")}
+    if (ItemArray.find(item => item["description"] === description)) { return alert("Existing item found")}
 
    addItems(prev => [...prev, {id : prev.length + 1 , description : description , quantity : quantity,packed : false}])
   }
@@ -43,7 +43,7 @@ function EditForm({addItems}) {
   function handleSubmit(e) {
     e.preventDefault()
 
-    if (description == "") {return alert("description cannot be blank")}
+    if (description === "") {return alert("description cannot be blank")}
 
     
    addItems(prev => prev.map((item)=> {
@@ -72,7 +72,7 @@ function PackingList({ItemHandler,SetStatus,Pagestate}) {
   function deleteItem(description) {
     const confrimation = window.confirm(`Delete item ${description}?`)
 
-    if (confrimation == true) {
+    if (confrimation === true) {
           ItemHandler(prev => prev.filter(item => item["description"] !== description))
     }
   }
@@ -109,7 +109,7 @@ function PackingList({ItemHandler,SetStatus,Pagestate}) {
 function Stats() {
   const ItemArray = useContext(ItemsContext)
     function calculatePackPercentage() {
-    return (ItemArray.filter(item => item["packed"] == true).length / ItemArray.length * 100)
+    return (ItemArray.filter(item => item["packed"] === true).length / ItemArray.length * 100)
   }
 
   const percentage = calculatePackPercentage()
