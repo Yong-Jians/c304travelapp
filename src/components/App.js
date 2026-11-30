@@ -45,11 +45,15 @@ function EditForm({addItems}) {
 
     if (description === "") {return alert("description cannot be blank")}
 
-    
-   addItems(prev => prev.map((item)=> {
+        if (ItemArray.find(item => item.description === description)) {
+             addItems(prev => prev.map((item)=> {
     return item.description === description ? 
     {...item, description : description , quantity : quantity} : item
    }))
+    }else {
+      alert('Item not found.')
+    }
+    
 
   }
 
